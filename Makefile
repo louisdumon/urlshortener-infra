@@ -6,4 +6,7 @@ create_secrets:
 
 init: create_secrets
 
+run: init
+	docker compose up
+
 .PHONY: create_secrets
