@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:latest
+    port: 8000:5432
+    networks:
+      - backend
+    secrets:
+      - postgres-pass
+    environment:
+      POSTGRES_PASSWORD: /run/secrets/postgres-pass
+
+volumes:
+
+configs:
+
+secrets:
+  postgres-pass:
+    file: secrets/postgres_password
+
+networks:
+  backend:
+    driver: bridge
+
