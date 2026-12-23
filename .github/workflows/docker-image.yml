@@ -1,0 +1,52 @@
+name: Docker Image CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    permissions:
+      contents: read
+      packages: write
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:latest
+        ports:
+          - 5432:5432
+        env:
+          POSTGRES_PASSWORD: "lol"
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+    - name: Repository pull
+      uses: actions/checkout@v4
+      
+    - name: UV setup
+      uses: astral-sh/setup-uv@v10.4.2
+      
+    - name: Tests
+      env:
+        DB_USER: postgres
+        DB_HOST: localhost
+        DB_PORT: 5432
+        DB_NAME: postgres
+        DB_PASSWORD_FILE: secrets/postgres_password 
+      run: mkdir -p secrets && echo lol > secrets/postgres_password && uv run pytest
+
+    - name: GHCR login 
+      if: github.event_name == 'push'
+      run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+    - name: Docker image build
+      if: github.event_name == 'push'
+      run: |
+        docker build -t ghcr.io/louisdumon/shortener:${{ github.sha }} .
+        docker push ghcr.io/louisdumon/shortener:${{ github.sha }}
