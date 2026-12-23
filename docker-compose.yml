@@ -13,7 +13,8 @@ services:
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres-pass
 
   app:
-    image: shortener:latest
+    image: ghcr.io/louisdumon/shortener:62e4eff89a56d62190c93e0de470c8cebf3b219c
+    platform: linux/amd64
     ports:
       - 8000:8000
     networks:
