@@ -1,3 +1,7 @@
 localhost {
-	respond "Hello, world!
+	reverse_proxy app:8000
+}
+
+panel.localhost {
+	reverse_proxy adminer:8080
 }

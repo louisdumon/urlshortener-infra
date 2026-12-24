@@ -1,9 +1,12 @@
 name: shortener
 services:
   caddy:
-    image: caddy:builder-alpine
+    image: caddy:alpine
     networks:
       - backend
+    ports:
+      - 80:80
+      - 443:443
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
   adminer:
