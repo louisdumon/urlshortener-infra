@@ -1,8 +1,13 @@
+name: shortener
 services:
+  adminer:
+    image: adminer
+    networks:
+      - backend
+      - caddy
+
   db:
     image: postgres:latest
-    ports:
-      - 5432:${PGPORT}
     networks:
       - backend
     secrets:
@@ -15,10 +20,9 @@ services:
   app:
     image: ghcr.io/louisdumon/shortener:62e4eff89a56d62190c93e0de470c8cebf3b219c
     platform: linux/amd64
-    ports:
-      - 8000:8000
     networks:
       - backend
+      - caddy
     secrets:
       - postgres-pass
     environment:
@@ -34,5 +38,11 @@ secrets:
 
 networks:
   backend:
+    name: shortener-backend
     driver: bridge
+  caddy:
+    external: true
+    name: compound-infra
+    
+
 
