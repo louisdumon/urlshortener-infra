@@ -1,11 +1,11 @@
 name: shortener
 services:
   caddy:
-	image: caddy:builder-alpine
-	networks:
-	  - backend
-	volumes:
-	  - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    image: caddy:builder-alpine
+    networks:
+      - backend
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
   adminer:
     image: adminer
     networks:
