@@ -43,6 +43,3 @@ networks:
   caddy:
     external: true
     name: compound-infra
-    
-
-
