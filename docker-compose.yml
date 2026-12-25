@@ -9,6 +9,8 @@ services:
       - 443:443
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
   adminer:
     image: adminer
     networks:

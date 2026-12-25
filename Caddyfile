@@ -1,7 +1,10 @@
-localhost {
+{
+	acme_ca https://acme-staging-v02.api.letsencrypt.org/directory
+}
+short.{$DOMAIN} {
 	reverse_proxy app:8000
 }
 
-panel.localhost {
+panel.{$DOMAIN} {
 	reverse_proxy adminer:8080
 }
