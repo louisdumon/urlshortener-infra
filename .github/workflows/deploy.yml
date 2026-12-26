@@ -16,5 +16,3 @@ jobs:
           echo "$DEPLOY_SSH_KEY" > key
           chmod 600 key
           ssh -i key root@$DEPLOY_HOST -o StrictHostKeyChecking=accept-new
-~
-~
