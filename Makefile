@@ -1,12 +1,15 @@
 SECRETS := postgres_password
+SECRETS_FILES := $(addprefix secrets/,$(SECRETS))
 
-create_secrets:
-	mkdir -p secrets
-	touch $(addprefix secrets/,$(SECRETS))
+$(SECRETS_FILES):
+	mkdir -p $(@D)
+	openssl rand -hex 32 > $@
 
-init: create_secrets
+init: $(SECRETS_FILES)
 
-run: init
+up: init
 	docker compose up
+down:
+	docker compose down
 
 .PHONY: create_secrets
