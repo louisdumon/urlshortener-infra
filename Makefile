@@ -8,7 +8,7 @@ $(SECRETS_FILES):
 init: $(SECRETS_FILES)
 
 up: init
-	docker compose up
+	docker compose up -d 
 down:
 	docker compose down
 
