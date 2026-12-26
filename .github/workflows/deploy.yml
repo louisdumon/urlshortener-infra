@@ -1,17 +1,17 @@
-run-name: Updates urlshortener-infra on the server
+run-name: Deploy the latest version on the server
 on:
   push:
     branches:
       - main
 jobs:
   deploy:
-    name: Updates urlshortener-infra on the server
+    name: Deploy
     runs-on: ubuntu-latest
     env:
       DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
       DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
     steps:
-      - name: Connects to the server, pulls the repo and docker compose it up
+      - name: Connects to the server, pull the repo and docker compose up.
         run: |
           echo "$DEPLOY_SSH_KEY" > key
           chmod 600 key
