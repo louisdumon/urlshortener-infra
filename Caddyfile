@@ -1,3 +1,7 @@
 short.{$DOMAIN} {
 	reverse_proxy app:8000
 }
+
+panel.{$DOMAIN} {
+	reverse_proxy app:8080
+}

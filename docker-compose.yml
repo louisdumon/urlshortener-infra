@@ -13,6 +13,8 @@ services:
       DOMAIN: ${DOMAIN:-localhost}
   adminer:
     image: adminer
+    ports:
+      - 8080:8080 
     networks:
       - backend
   db:
