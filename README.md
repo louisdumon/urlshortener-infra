@@ -40,9 +40,9 @@ flowchart TB
 
 ### Structure du projet:
 
-- `urlshortener`: Backend volontairement simple en `python` `fastapi` qui sert de raccourcisseur d'url.
-- `urlshortener-infra`: Dossier qui contient le dockercompose, les secrets sont générés avec `Make` en local et injectés par `Terraform` sur le serveur. J'utilise `postgres`, `caddy`, `adminer`, et l'image de mon app hébergée sur `GHCR` (Github Container Registry)
-- `urlshortener-terraform`: Dossier contenant le `main.tf` et le `init.sh` pour le serveur.
+- [urlshortener](https://github.com/louisdumon/urlshortener): Backend volontairement simple en `python` `fastapi` qui sert de raccourcisseur d'url.
+- [urlshortener-infra](https://github.com/louisdumon/urlshortener-infra): Dossier qui contient le dockercompose, les secrets sont générés avec `Make` en local et injectés par `Terraform` sur le serveur. J'utilise `postgres`, `caddy`, `adminer`, et l'image de mon app hébergée sur `GHCR` (Github Container Registry)
+- [urlshortener-terraform](https://github.com/louisdumon/urlshortener-terraform): Dossier contenant le `main.tf` et le `init.sh` pour le serveur.
 
 ### Provisioning
 
