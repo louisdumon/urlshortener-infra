@@ -25,11 +25,6 @@ flowchart TB
     server -->|"données Postgres"| volume[(Volume Hetzner)]
 ```
 
-<img src="./docs/titles/appris.svg" width="100%" alt="Appris">
-
-- Décrire une infra avec Terraform
-- Créer un pipeline CI/CD via Github Actions
-
 <img src="./docs/titles/structure.svg" width="100%" alt="Structure">
 
 | Repo | Rôle |
