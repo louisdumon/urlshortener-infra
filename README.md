@@ -37,6 +37,7 @@ flowchart TB
 | [urlshortener](https://github.com/louisdumon/urlshortener) | Backend volontairement simple en `python` `fastapi` qui sert de raccourcisseur d'url. |
 | [urlshortener-infra](https://github.com/louisdumon/urlshortener-infra) | Dossier qui contient le dockercompose, les secrets sont générés avec `Make` en local et injectés par `Terraform` sur le serveur. J'utilise `postgres`, `caddy`, `adminer`, et l'image de mon app hébergée sur `GHCR` (Github Container Registry) |
 | [urlshortener-terraform](https://github.com/louisdumon/urlshortener-terraform) | Dossier contenant le `main.tf` et le `init.sh` pour le serveur. |
+| [urlshortener-k8s](https://github.com/louisdumon/urlshortener-k8s) | Dossier contenant les manifestes `Kubernetes` pour déployer l'app, `postgres` et `adminer` avec du stockage persistant, lancés avec `make up` / `make down`. |
 
 <img src="./docs/titles/provisioning.svg" width="100%" alt="Provisioning">
 
