@@ -30,7 +30,7 @@ services:
     volumes:
       - ./postgre_data:/var/lib/postgresql
   app:
-    image: ghcr.io/louisdumon/shortener:42ad4713779c7c56bac0ddc21b0234636af05f69
+    image: ghcr.io/louisdumon/shortener:591dcdb900a59e16094c13b36c2d65791997df4c
     platform: linux/amd64
     networks:
       - backend
