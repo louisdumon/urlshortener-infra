@@ -31,7 +31,7 @@ services:
     volumes:
       - ./postgre_data:/var/lib/postgresql
   app:
-    image: ghcr.io/louisdumon/shortener:304dd620c92309978d5a1cd21ae879bef6876720
+    image: ghcr.io/louisdumon/shortener:fbf362868de1f9225ba5542cbc69fd080c7e785f
     platform: linux/amd64
 
     restart: unless-stopped
