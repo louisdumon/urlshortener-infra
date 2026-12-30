@@ -1,5 +1,7 @@
 **Raccourcisseur d'URL déployé automatiquement sur un serveur Hetzner pour m'initier au DevOps**
 
+Accessible [ici](https://urlshortener.negentropi.st)
+
 <img src="https://skillicons.dev/icons?i=terraform,docker,githubactions,python,fastapi,postgres,linux" width="294" alt="Stack">
 
 ![CI](https://github.com/louisdumon/urlshortener/actions/workflows/deploy.yml/badge.svg)
