@@ -1,4 +1,4 @@
-short.{$DOMAIN} {
+shortener.{$DOMAIN} {
 	reverse_proxy app:8000
 }
 
