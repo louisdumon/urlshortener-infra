@@ -26,7 +26,7 @@ services:
     volumes:
       - ./postgre_data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
       interval: 2s
   app:
     image: ghcr.io/louisdumon/shortener:6ec53e312693ecaa83b094cd2b354411b7a11171
