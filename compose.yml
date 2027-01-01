@@ -29,7 +29,7 @@ services:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
       interval: 2s
   app:
-    image: ghcr.io/louisdumon/shortener:49d9477840479c1011a598ae247e236c8179c42a
+    image: ghcr.io/louisdumon/shortener:90e2ccf63f72ce03ad67276788d1ca39e27e9bc5
     platform: linux/amd64
     depends_on:
       db:
