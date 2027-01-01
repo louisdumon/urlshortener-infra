@@ -5,6 +5,7 @@ on:
       - main
 jobs:
   deploy:
+    if: vars.DEPLOY_HOST != ''
     name: Deploy
     runs-on: ubuntu-latest
     env:
