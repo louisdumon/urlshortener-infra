@@ -1,0 +1,81 @@
+name: shortener
+services:
+
+  caddy:
+    image: docker.io/library/caddy:alpine
+    networks: [backend]
+    ports: [80:80, 443:443]
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro]
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+
+  adminer:
+    image: docker.io/library/adminer:latest
+    ports: [127.0.0.1:8080:8080]
+    networks: [backend]
+
+  db:
+    image: docker.io/library/postgres:19
+    restart: unless-stopped
+    networks: [backend]
+    secrets: [postgres-pass]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres-pass
+    volumes:
+      - ./postgre_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER}"]
+      interval: 2s
+  app:
+    image: ghcr.io/louisdumon/shortener:6ec53e312693ecaa83b094cd2b354411b7a11171
+    platform: linux/amd64
+    depends_on:
+      db:
+        condition: service_healthy
+        restart: true
+    restart: unless-stopped
+
+    networks: [backend]
+    secrets: [postgres-pass]
+    environment:
+      DB_USER: ${POSTGRES_USER}
+      DB_HOST: db
+      DB_PORT: ${PGPORT}
+      DB_NAME: ${POSTGRES_DB}
+      DB_PASSWORD_FILE: /run/secrets/postgres-pass
+
+  prometheus:
+    image: docker.io/prom/prometheus:latest
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus", "--log.level=error"]
+      
+    ports: [127.0.0.1:9090:9090]
+    networks: [backend]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro,z
+      - prometheus_data:/prometheus
+
+  blackbox:
+    image: docker.io/prom/blackbox-exporter:latest
+    networks: [backend]
+    ports: [127.0.0.1:9115:9115]
+
+  grafana:
+    image: docker.io/grafana/grafana:latest
+    ports: [127.0.0.1:3000:3000]
+    networks: [backend]
+    volumes:
+      - ./monitoring/provisioning/:/etc/grafana/provisioning
+
+secrets:
+  postgres-pass:
+    file: secrets/postgres_password
+
+networks:
+  backend:
+    name: shortener-backend
+    driver: bridge
+
+volumes:
+  prometheus_data:
